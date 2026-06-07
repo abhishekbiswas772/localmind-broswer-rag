@@ -1,0 +1,1 @@
+# localmind-broswer-rag
