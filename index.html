@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LocalMind — Browser-Native Document AI</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+</head>
+<body>
+<div id="app">
+
+  <!-- Header -->
+  <header id="header">
+    <div class="header-left">
+      <button id="menu-btn" aria-label="Toggle sidebar" title="Menu">☰</button>
+      <div class="logo">
+        <span class="logo-icon">◈</span>
+        <span class="logo-text">LocalMind</span>
+        <span class="logo-sub">100% In-Browser · Private · Free</span>
+      </div>
+    </div>
+
+    <div class="status-group">
+      <div class="status-item" id="status-embed" data-state="loading">
+        <div class="dot"></div>
+        <span class="status-label">Loading embeddings...</span>
+        <div class="status-bar"><div class="status-bar-fill"></div></div>
+      </div>
+      <div class="status-item" id="status-llm" data-state="loading">
+        <div class="dot"></div>
+        <span class="status-label">Loading LLM...</span>
+        <div class="status-bar"><div class="status-bar-fill"></div></div>
+      </div>
+      <div class="status-item" id="status-audio" data-state="idle" style="display:none">
+        <div class="dot"></div>
+        <span class="status-label">Audio model</span>
+        <div class="status-bar"><div class="status-bar-fill"></div></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main id="main">
+
+    <!-- Sidebar -->
+    <aside id="sidebar">
+      <!-- Upload zone -->
+      <div id="drop-zone">
+        <div class="upload-icon">📎</div>
+        <div class="upload-title">Drop files here</div>
+        <div class="upload-sub">PDF · Image · Audio · Video · Text</div>
+        <button id="browse-btn">Browse Files</button>
+        <input type="file" id="file-input" multiple
+          accept=".pdf,.png,.jpg,.jpeg,.gif,.webp,.bmp,.mp3,.wav,.ogg,.flac,.mp4,.webm,.mov,.txt,.md,.csv">
+      </div>
+
+      <!-- File list -->
+      <div class="file-list">
+        <div class="file-list-header">Your Documents</div>
+        <div id="files-container">
+          <div class="empty-state">No documents yet</div>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="sidebar-footer">
+        <span id="chunk-count">0 chunks indexed</span>
+        <button id="export-btn" title="Download query, ingest &amp; memory KPI CSVs">Export KPI</button>
+        <button id="clear-btn">Clear all</button>
+      </div>
+    </aside>
+
+    <!-- Chat -->
+    <section id="chat-panel">
+      <div id="messages">
+        <div class="welcome-message">
+          <div class="welcome-icon">◈</div>
+          <h2>Ready to help</h2>
+          <p>Upload documents and ask anything about them.</p>
+          <p class="privacy-note">🔒 Nothing leaves your device. No API key. No cost.</p>
+        </div>
+      </div>
+
+      <div id="input-area">
+        <button id="voice-btn" title="Voice input (Chrome)" aria-label="Voice input">🎤</button>
+        <textarea id="query-input" aria-label="Ask a question" placeholder="Ask a question about your documents… (Enter to send, Shift+Enter for newline)" rows="1"></textarea>
+        <button id="send-btn" title="Send" aria-label="Send">↑</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Mobile drawer backdrop -->
+  <div id="sidebar-overlay"></div>
+</div>
+
+<!-- Image source lightbox -->
+<div id="lightbox" aria-hidden="true"><img alt="Source image preview"></div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
